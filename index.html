@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Animações de Entrada para Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>Animações de <span class="grad">entrada</span> para o seu site</h1>
+    <p>Elementos surgindo ao rolar a página ou ao abrir o site: subindo, com zoom, girando, quicando… Role a página para ver cada efeito ao vivo, ajuste a duração e copie o código pronto para colar no seu projeto.</p>
+    <div class="stats">
+      <span class="stat"><b id="totalStat">30</b> animações</span>
+      <span class="stat"><b>6</b> categorias</span>
+      <span class="stat">HTML + CSS + JS</span>
+      <span class="stat">Sem biblioteca</span>
+    </div>
+  </header>
+
+  <div class="toolbar" role="region" aria-label="Busca e filtros">
+    <div class="tool-row">
+      <label class="search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="busca" type="search" placeholder="Buscar animação… (ex.: zoom, subir, pulo)" aria-label="Buscar animação">
+      </label>
+      <div class="segmented" role="group" aria-label="Quando a animação acontece">
+        <button id="modoRolar" aria-pressed="true">Ao rolar a página</button>
+        <button id="modoCarregar" aria-pressed="false">Ao carregar</button>
+      </div>
+      <label class="dur-control">Duração
+        <input id="duracao" type="range" min="0.3" max="2" step="0.1" value="0.8" aria-label="Duração da animação em segundos">
+        <output id="duracaoValor">0,8s</output>
+      </label>
+      <button class="tool-btn" id="repetirTodas" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+        Repetir todas
+      </button>
+      <button class="tool-btn" id="tema" type="button" aria-label="Alternar tema claro e escuro">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <span id="temaTexto">Tema escuro</span>
+      </button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
+    <p class="mode-note" id="modeNote"></p>
+  </div>
+
+  <main class="grid" id="grade" aria-live="polite"></main>
+
+  <section class="como">
+    <h2>Como usar no seu site</h2>
+    <p>Cada animação é só uma classe CSS. Você coloca a classe no elemento que quer animar, cola o CSS no seu <code class="inline">style.css</code> e, no modo “ao rolar a página”, cola também o JavaScript que observa quando o elemento aparece na tela.</p>
+    <div class="passos">
+      <div class="passo"><div class="num">1</div><h3>Escolha o efeito</h3><p>Role a vitrine, toque em <b>Repetir</b> para ver de novo e ajuste a <b>duração</b> no controle acima — o código copiado já sai com o tempo escolhido.</p></div>
+      <div class="passo"><div class="num">2</div><h3>Copie o código</h3><p>Em <b>Ver código</b>, copie o HTML, o CSS e o JavaScript (ou tudo junto). O HTML é só um exemplo: o que importa é a classe, como <code>entra-subir</code>.</p></div>
+      <div class="passo"><div class="num">3</div><h3>Cole e troque o conteúdo</h3><p>Coloque a classe no seu título, cartão, foto ou botão. Dá para combinar várias animações na mesma página, uma em cada seção.</p></div>
+    </div>
+    <div class="extras">
+      <div class="extra">
+        <h3>Um de cada vez (atraso)</h3>
+        <p>Para elementos vizinhos entrarem em sequência, adicione um atraso diferente em cada um:</p>
+        <div class="codebox"><div class="codebox-head"><span>HTML</span><button class="copy-btn" data-copy="atraso" type="button">Copiar</button></div>
+        <pre id="code-atraso">&lt;div class="entra-subir" style="animation-delay: 0.1s"&gt;…&lt;/div&gt;
+&lt;div class="entra-subir" style="animation-delay: 0.25s"&gt;…&lt;/div&gt;
+&lt;div class="entra-subir" style="animation-delay: 0.4s"&gt;…&lt;/div&gt;</pre></div>
+      </div>
+      <div class="extra">
+        <h3>Respeitar quem não gosta de movimento</h3>
+        <p>Algumas pessoas ativam “reduzir movimento” no celular. Este trechinho desliga as animações para elas — cole no fim do seu CSS:</p>
+        <div class="codebox"><div class="codebox-head"><span>CSS</span><button class="copy-btn" data-copy="reduzido" type="button">Copiar</button></div>
+        <pre id="code-reduzido">@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}</pre></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Feito com HTML, CSS e JavaScript puro — o mesmo código que você copia daqui.</footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <div class="modal-top">
+      <div>
+        <h2 id="modalTitulo"></h2>
+        <p class="desc" id="modalDesc"></p>
+      </div>
+      <button class="fechar" id="fechar" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <div class="modal-stage" id="modalStage"></div>
+    <div class="modal-actions">
+      <button class="btn" id="modalRepetir" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+        Repetir animação
+      </button>
+      <button class="btn primary" id="copiarTudo" type="button">Copiar tudo (HTML + CSS + JS)</button>
+    </div>
+    <div id="modalCodigos"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
